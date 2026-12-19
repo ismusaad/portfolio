@@ -44,7 +44,12 @@ const services=[
 {title:pair('إدارة العمليات والإنتاج','Operations & production management'),desc:pair('تنسيق فرق العمل والجداول ومتابعة الجودة والعلاقات التجارية.','Team coordination, scheduling, quality and business relationships.'),items:[pair('إدارة فرق العمل','Team supervision'),pair('متابعة الجودة','Quality control'),pair('تنسيق العمليات','Workflow coordination'),pair('علاقات الشركات وعروض الأسعار','B2B relations & quotations')]}
 ];
 const metrics=[
-{title:pair('العناية بالسيارات','Car care'),main:'470',label:pair('محادثة من حملتين','Conversations across 2 campaigns'),rows:[[pair('متوسط تكلفة المحادثة','Avg. cost per conversation'),'4.36 SAR'],[pair('محادثات حملة التلميع','Polishing campaign conversations'),'389'],[pair('تكلفة المحادثة لحملة التلميع','Polishing cost per conversation'),'3.95 SAR']]},
-{title:pair('مونكستاون العقارية','Monkstown Real Estate'),main:'55',label:pair('محادثة من إعلان الشقق','Conversations from apartment campaign'),rows:[[pair('تكلفة المحادثة','Cost per conversation'),'7.29 AED'],[pair('الوصول','Reach'),'9,116'],[pair('مرات الظهور','Impressions'),'15,799'],[pair('إجمالي الإنفاق','Total spend'),'401.20 AED']]},
-{title:pair('أناقة مدرستي','Anaqat Madrasti'),main:'58,298',label:pair('الوصول من حملة مستقلة','Reach from separate reach campaign'),rows:[[pair('تكلفة الوصول لكل ألف شخص','Cost per 1,000 reached'),'2.11 AED']]}
+{proof:'ads-car-care',title:pair('العناية بالسيارات','Car care'),main:'470',label:pair('محادثة من حملتين','Conversations across 2 campaigns'),rows:[[pair('متوسط تكلفة المحادثة','Avg. cost per conversation'),'4.36 SAR'],[pair('محادثات حملة التلميع','Polishing campaign conversations'),'389'],[pair('تكلفة المحادثة لحملة التلميع','Polishing cost per conversation'),'3.95 SAR']]},
+{proof:'ads-monkstown',title:pair('مونكستاون العقارية','Monkstown Real Estate'),main:'55',label:pair('محادثة من إعلان الشقق','Conversations from apartment campaign'),rows:[[pair('تكلفة المحادثة','Cost per conversation'),'7.29 AED'],[pair('الوصول','Reach'),'9,116'],[pair('مرات الظهور','Impressions'),'15,799'],[pair('إجمالي الإنفاق','Total spend'),'401.20 AED']]},
+{proof:'ads-anaqat',title:pair('أناقة مدرستي','Anaqat Madrasti'),main:'58,298',label:pair('الوصول من حملة مستقلة','Reach from separate reach campaign'),rows:[[pair('تكلفة الوصول لكل ألف شخص','Cost per 1,000 reached'),'2.11 AED'],[pair('إجمالي المحادثات في 6 حملات أخرى','Total conversations across 6 other campaigns'),'970']]}
 ];
+
+for(const m of metrics){
+  const src='assets-'+m.proof+'.png';
+  add(m.proof,'evidence',m.title.ar,m.title.en,'صورة التقرير الأصلي من مدير إعلانات Meta. مرّر أفقياً عند الحاجة لقراءة جميع الأعمدة.','Original Meta Ads Manager report. Scroll horizontally if needed to read every column.',src,'proof',{image:src});
+}

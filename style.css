@@ -10,3 +10,28 @@ dialog{width:min(970px,96vw);max-height:94dvh;border:0;border-radius:12px;paddin
 .viewer-image{cursor:zoom-in}.viewer-image.zoomed{max-height:none;cursor:zoom-out}.video-wrap.portrait{width:fit-content;max-width:100%;margin-inline:auto;background:transparent}.hero h1{white-space:pre-line}
 
 .web-entry{margin:0 0 18px}.nav nav .web-nav{font-weight:800;border-bottom:2px solid var(--navy)}.nav nav{gap:clamp(10px,1.65vw,25px)}@media(min-width:701px) and (max-width:900px){.nav nav{font-size:12px;gap:10px}.nav{gap:12px}.nav-actions{gap:6px}.contact-btn{padding-inline:9px}}
+
+/* Campaign evidence: never crop report screenshots. */
+.metrics{grid-template-columns:1fr;gap:22px}
+.metric-card{padding:24px;overflow:hidden}
+.metric-summary{display:grid;grid-template-columns:minmax(190px,.7fr) 1.3fr;gap:32px;align-items:start;margin-bottom:20px}
+.metric-highlight{min-width:0}.metric-details{min-width:0}
+.metric-details .measure:first-of-type{margin-top:0}
+.metric-details .measure{padding:9px 0}
+.ad-proof{display:block;width:100%;padding:0;background:#f4f6f9;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:start;cursor:zoom-in}
+.ad-proof img{display:block;width:100%;height:auto;object-fit:contain;background:#fff}
+.ad-proof-caption{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.ad-proof-action{color:var(--navy);font-weight:800}
+.ad-proof:hover .ad-proof-action{text-decoration:underline;text-underline-offset:3px}
+dialog:has(.proof-view){width:min(1668px,96vw)}
+.proof-view{width:100%;overflow:auto;border:1px solid var(--line);background:white;border-radius:6px}
+.proof-image{display:block;width:auto;min-width:100%;max-width:none;height:auto}
+.tools-section{background:var(--surface);border-top:1px solid var(--line)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool-group{min-width:0;border:1px solid var(--line);border-radius:8px;background:white;padding:22px}
+.tool-group h3{font-size:17px;line-height:1.45;margin:0 0 16px}
+.tool-items{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.tool-items li{display:inline-flex;align-items:center;font-size:13px;font-weight:700;line-height:1.4;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:7px 10px;text-align:left}
+@media(max-width:1050px) and (min-width:701px){.nav nav{display:none;position:absolute;top:83px;inset-inline:0;padding:20px 28px;background:white;border-bottom:1px solid var(--line);flex-direction:column;align-items:start}.nav nav.open{display:flex}.menu{display:block;font-size:21px}}
+@media(max-width:900px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-summary{gap:20px}}
+@media(max-width:700px){.metrics{gap:16px}.metric-card{padding:15px}.metric-summary{grid-template-columns:1fr;gap:14px;margin-bottom:14px}.metric-highlight h3{margin-bottom:8px}.ad-proof-caption{font-size:12px;padding:9px}.tool-grid{grid-template-columns:1fr;gap:10px}.tool-group{padding:16px}.proof-image{min-width:100%}}
