@@ -5,7 +5,7 @@ const projects=[];
 function add(id,cat,ar,en,arDesc,enDesc,thumb,type,data){projects.push({id,cat,title:pair(ar,en),desc:pair(arDesc,enDesc),thumb,type,...data})}
 function film(id,ar,en,arDesc,enDesc,portrait=false,cat='film'){add(id,cat,ar,en,arDesc,enDesc,poster(id),'video',{video:v(id),portrait})}
 function gallery(id,cat,ar,en,arDesc,enDesc,imgs,thumb=imgs[0]){add(id,cat,ar,en,arDesc,enDesc,thumb,'gallery',{imgs})}
-gallery('sak-web','web','SAK Contracting','SAK Contracting','تصميم وتطوير الموقع المؤسسي وعرض المشاريع باللغتين العربية والإنجليزية.','Bilingual corporate website and digital project portfolio.',Array.from({length:8},(_,i)=>site('site'+i)),site('site1'));projects[0].type='site';
+gallery('sak-web','web','SAK Contracting','SAK Contracting','تصميم وتطوير الموقع المؤسسي وعرض المشاريع باللغتين العربية والإنجليزية.','Bilingual corporate website and digital project portfolio.',['assets-sites-sak-new-home.webp','assets-sites-sak-new-featured.webp','assets-sites-sak-new-projects.webp','assets-sites-sak-new-detail.webp']);
 film('soil','SAK | قبل التنفيذ','SAK | Before implementation','فيديو توثيقي لمراحل دراسة التربة والتجهيز قبل تنفيذ المشروع.','Pre-construction visual production covering soil assessment and site preparation.',true);
 projects[projects.length-1].thumb=poster('soil')+'?v=2';projects[projects.length-1].video=v('soil')+'?v=2';
 film('anaqat-school','أناقة مدرستي | الزي المدرسي','Anaqat Madrasati | School uniforms','فيديو ترويجي من أعمال المحتوى التسويقي للزي المدرسي.','Promotional social video for a school uniform retailer.',true);

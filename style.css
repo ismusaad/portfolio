@@ -8,3 +8,5 @@ dialog{width:min(970px,96vw);max-height:94dvh;border:0;border-radius:12px;paddin
 @media(max-width:700px){.service-row summary{grid-template-columns:1fr 26px;gap:8px}.service-row summary .service-desc{grid-column:1;grid-row:2}.service-row summary .plus{grid-column:2;grid-row:1}}
 
 .viewer-image{cursor:zoom-in}.viewer-image.zoomed{max-height:none;cursor:zoom-out}.video-wrap.portrait{width:fit-content;max-width:100%;margin-inline:auto;background:transparent}.hero h1{white-space:pre-line}
+
+.web-entry{margin:0 0 18px}.nav nav .web-nav{font-weight:800;border-bottom:2px solid var(--navy)}.nav nav{gap:clamp(10px,1.65vw,25px)}@media(min-width:701px) and (max-width:900px){.nav nav{font-size:12px;gap:10px}.nav{gap:12px}.nav-actions{gap:6px}.contact-btn{padding-inline:9px}}
