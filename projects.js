@@ -5,6 +5,9 @@ const projects=[];
 function add(id,cat,ar,en,arDesc,enDesc,thumb,type,data){projects.push({id,cat,title:pair(ar,en),desc:pair(arDesc,enDesc),thumb,type,...data})}
 function film(id,ar,en,arDesc,enDesc,portrait=false,cat='film'){add(id,cat,ar,en,arDesc,enDesc,poster(id),'video',{video:v(id),portrait})}
 function gallery(id,cat,ar,en,arDesc,enDesc,imgs,thumb=imgs[0]){add(id,cat,ar,en,arDesc,enDesc,thumb,'gallery',{imgs})}
+// Explicit rows preserve the original composition of multi-panel social artwork.
+function designGallery(id,ar,en,arDesc,enDesc,rows,wideSingle=false){add(id,'design',ar,en,arDesc,enDesc,rows[0][0],'gallery',{imgs:rows.flat(),rows,wideSingle})}
+const triplet=(prefix,start)=>Array.from({length:3},(_,i)=>d(prefix+(start+i)));
 gallery('sak-web','web','SAK Contracting','SAK Contracting','تصميم وتطوير الموقع المؤسسي وعرض المشاريع باللغتين العربية والإنجليزية.','Bilingual corporate website and digital project portfolio.',['assets-sites-sak-new-home.webp','assets-sites-sak-new-featured.webp','assets-sites-sak-new-projects.webp','assets-sites-sak-new-detail.webp']);
 // SAK visual campaign — keep S, A and K together, in their intended reading order.
 gallery('sak-campaign','design','SAK | حملة الهوية البصرية','SAK | Visual identity campaign','ثلاثة تصاميم مترابطة تعكس أعمال التسليح والهياكل الحديدية والمنشآت الصناعية.','Three connected artworks representing reinforcement, steel structures and industrial facilities.',[d('sak-s'),d('sak-a'),d('sak-k')]);
@@ -18,7 +21,11 @@ gallery('final-touch-campaign','design','Final Touch | تصاميم اليوم �
 gallery('bas','print','BAS | بروفايل شركة مقاولات','BAS | Company profile','ملف تعريفي كامل لشركة مقاولات عامة من 13 صفحة.','Complete 13-page general contracting company profile.',seq('p11_',13),d('p11_0'));
 film('final-touch-hijri','Final Touch | حملة العام الهجري','Final Touch | Hijri New Year campaign','فيديو إعلاني من حملة عروض التلميع والعناية بالسيارات السابقة.','Promotional reel from a past car care and polishing campaign.',true);
 film('al-ahsa','SAK | مشروع الأحساء','SAK | Al Ahsa project','فيلم مشروع كامل من أعمال الإنتاج المرئي للمقاولات.','Full construction project film.');
-gallery('the-h-design','design','The H | تصميمات المنشورات','The H | Social design','مختارات من تصاميم الحملات والمنشورات العقارية.','Selected real estate campaign and social designs.',[...seq('p12_',9),...seq('p13_',7),...seq('p14_',18)],d('p13_1'));
+// Bloom: exactly three rows, as published in the original project. Yas Golf is a separate landscape design.
+designGallery('bloom','Bloom | حملة التصاميم العقارية','Bloom | Real estate campaign','تسعة تصاميم في ثلاثة صفوف مترابطة تجمع بين العروض العقارية والمخطط العام.','Nine artworks across three connected rows of property offers and the master plan.',[triplet('p9_',0),triplet('p9_',3),triplet('p9_',6)]);
+designGallery('yas-golf','Yas Golf Collection','Yas Golf Collection','تصميم إعلاني مستقل للمشروع العقاري.','Standalone landscape property advertisement.',[[d('yas')]],true);
+// The H: original triptychs stay intact; the duplicate H Mall row from p14 is excluded.
+designGallery('the-h-design','The H | تصميمات المنشورات','The H | Social design','مختارات من تصاميم الحملات والمنشورات العقارية.','Selected real estate campaign and social designs.',[triplet('p12_',0),triplet('p12_',3),triplet('p12_',6),triplet('p13_',0),triplet('p13_',3),[d('p13_6')],triplet('p14_',0),triplet('p14_',6),triplet('p14_',9),triplet('p14_',12),triplet('p14_',15)]);
 gallery('golf','print','Golf Greens | بروشور عقاري','Golf Greens | Property brochure','البروشور الكامل — 39 صفحة.','Full property brochure — 39 pages.',pdf('golf',39),'assets-docs-golf-cover.jpg');
 add('whatsapp','system','WhatsApp | أتمتة المحادثات','WhatsApp | Chatbot automation','مشروع واحد: آلية تنظيم الاستفسارات العقارية ومثال عملي للمحادثة مع العميل.','One project: enquiry handling workflow and a sample customer conversation.',poster('bot'),'video-list',{films:[{title:pair('شرح آلية البوت','Workflow walkthrough'),video:v('bot'),poster:poster('bot'),portrait:true},{title:pair('مثال محادثة العميل','Sample conversation'),video:v('bot-demo'),poster:poster('bot-demo'),portrait:true}]});
 film('hafr-film','SAK | حفر الباطن','SAK | Hafr Al Batin','فيلم المشروع الكامل.','Full project film.');
@@ -28,7 +35,7 @@ film('corniche-ar','كورنيش أبوظبي — عربي','Abu Dhabi Corniche 
 film('gcfc','GCFC | فيديو ترويجي','GCFC | Promotional reel','مقطع رأسي من أعمال الإنتاج المرئي.','Vertical promotional production.',true);
 film('the-h-reel','The H | موشن جرافيك','The H | Motion graphics','مقطع تصميم متحرك.','Animated design excerpt.',true);
 film('national-day','تصميم اليوم الوطني','National Day design','تصميم متحرك للمناسبة الوطنية.','Motion design for National Day.',true);
-gallery('yas-golf','design','Yas Golf | مجموعة التصاميم','Yas Golf | Design collection','تصاميم الإعلانات العقارية ومخططات المشروع.','Property ads and project plans.',[d('p8_0'),d('yas'),...seq('p9_',9)]);
+
 gallery('the-h-profile','print','The H | ملف تعريفي','The H | Company profile','الملف التعريفي الكامل — 14 صفحة.','Full company profile — 14 pages.',pdf('the-h',14),'assets-docs-the-h-cover.jpg');
 gallery('rahba','print','الرحبة | دراسة الإيجارات','Al Rahba | Rental study','عرض الدراسة العقارية بالكامل — 15 صفحة.','Complete real estate rental study — 15 pages.',pdf('rahba',15),'assets-docs-rahba-cover.jpg');
 gallery('binder','print','مجموعة التصميمات المطبوعة','Print design collection','ثماني صفحات من أعمال التصميم.','Eight pages of print design.',pdf('binder',8),'assets-docs-binder-cover.jpg');
