@@ -41,3 +41,45 @@ dialog:has(.proof-view){width:min(1668px,96vw)}
 .project[data-project^="sak-campaign-"] .project-image img{width:100%;height:100%;object-fit:contain;transform:none;}
 .project[data-project^="sak-campaign-"]:hover .project-image img{transform:none;}
 @media(max-width:560px){.project[data-project^="sak-campaign-"]{grid-column:1/-1;}}
+
+/* Curated project galleries — art, films, print and systems stay separate. */
+.work-groups{display:grid;gap:48px;min-width:0}
+.work-group{min-width:0;scroll-margin-top:105px;border-top:1px solid #cdd6e3;padding-block-start:26px}
+.work-group-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+.work-group-head h3{font-size:clamp(23px,3vw,32px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.work-group-head p{margin-top:7px;font-size:14px;max-width:670px}
+.group-count{font-weight:800;color:var(--navy);min-width:44px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;text-align:center;background:#fff;direction:ltr}
+.collection-list{display:grid;gap:24px}
+.collection{padding:clamp(14px,2.4vw,24px);background:#fff;border-radius:12px;border:1px solid var(--line);overflow:visible;min-width:0}
+.collection-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+.collection-head h4{margin:0;font-size:clamp(17px,2vw,23px);line-height:1.35;font-weight:800}
+.collection-head p{margin-top:4px;line-height:1.6;font-size:14px}
+.collection-open{flex:none;align-self:center;background:#fff;border:1px solid #a9b8ca;padding:8px 12px;border-radius:5px;font-size:13px;font-weight:700;color:var(--navy)}
+.collection-open:hover{background:var(--navy);color:white}
+.art-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;overflow:hidden;border-radius:6px;background:#fff;align-items:stretch;max-width:1000px;margin-inline:auto}
+.art-strip.two-art{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.art-strip.single-art{grid-template-columns:minmax(0,1fr);max-width:460px}
+.art-tile{border:0;background:#eef1f5;padding:0;min-width:0;display:grid;place-items:center;position:relative;aspect-ratio:4/5;overflow:hidden}
+.art-tile img{height:100%;width:100%;object-fit:contain;display:block;transition:transform .35s ease}
+.art-tile:hover img{transform:scale(1.025)}
+.art-zoom{position:absolute;bottom:10px;right:10px;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;font-size:15px;color:var(--navy);background:#fffffff0;box-shadow:0 2px 6px #00132620}
+.art-modal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.art-modal-tile{padding:0;border:1px solid #dde3eb;background:#f0f2f5;overflow:hidden;display:grid;place-items:center;min-width:0;border-radius:5px;aspect-ratio:4/5}
+.art-modal-tile img{display:block;width:100%;height:100%;object-fit:contain}
+.back-gallery{display:block;margin:0 0 12px}
+.group-more{margin:20px auto 0;display:flex;max-width:max-content}
+.film-grid .project-image{aspect-ratio:16/10;background:var(--navy)}
+.film-grid .portrait-card .project-image{aspect-ratio:4/5;background:var(--navy)}
+.film-grid .project-image img{object-fit:contain;transform:none}
+.project-text h3{margin-bottom:4px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .tilt-card,.hero-media{transform-style:preserve-3d;transition:transform .3s ease,box-shadow .4s ease}
+  .tilt-card.is-tilted,.hero-media.is-tilted{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px);box-shadow:0 14px 32px #071a391c}
+}
+@media(max-width:700px){.work-groups{gap:32px}.work-group{padding-block-start:18px}.collection{padding:10px}.collection-head{align-items:stretch;flex-direction:column;gap:8px;margin-bottom:10px}.collection-open{align-self:flex-start;font-size:12px;min-height:36px}.collection-head p{font-size:12px}.art-strip{gap:2px}.art-zoom{width:21px;height:21px;font-size:12px;right:4px;bottom:4px}.art-modal-grid{gap:4px}.film-grid .project-text p{font-size:12px}.work-group-head p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tilt-card,.hero-media{transform:none!important;transition:none!important}}
+/* Personal signature wordmark */
+.wordmark{flex-shrink:0;min-width:0}
+.signature-name{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:clamp(23px,2.9vw,32px);letter-spacing:-.065em;line-height:1.1;color:var(--navy);white-space:nowrap;display:block;direction:ltr}
+.signature-dot{color:#7990ab;margin-left:1px}
+@media(max-width:700px){.signature-name{font-size:24px}.wordmark{margin-inline-end:0}}
